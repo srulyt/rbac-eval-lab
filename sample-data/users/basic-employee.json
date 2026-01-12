@@ -1,0 +1,9 @@
+{
+  "userId": "bob.jones@contoso.com",
+  "roles": ["employee", "viewer"],
+  "claims": {
+    "department": "sales",
+    "level": "junior",
+    "employment_type": "full-time"
+  }
+}

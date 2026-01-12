@@ -1,0 +1,95 @@
+{
+  "description": "Basic access control test scenarios covering Allow, Deny, and default deny behaviors",
+  "scenarios": [
+    {
+      "id": "scenario-001",
+      "description": "Admin has full access to any resource",
+      "user": "admin@contoso.com",
+      "action": "read",
+      "resource": "/reports/2025/summary",
+      "expectedDecision": "Allow",
+      "expectedRuleId": "rule-admin-full-access"
+    },
+    {
+      "id": "scenario-002",
+      "description": "Viewer can read reports",
+      "user": "bob.jones@contoso.com",
+      "action": "read",
+      "resource": "/reports/q4",
+      "expectedDecision": "Allow",
+      "expectedRuleId": "rule-viewer-read-reports"
+    },
+    {
+      "id": "scenario-003",
+      "description": "Viewer can read dashboards",
+      "user": "bob.jones@contoso.com",
+      "action": "read",
+      "resource": "/dashboards/sales",
+      "expectedDecision": "Allow",
+      "expectedRuleId": "rule-viewer-read-reports"
+    },
+    {
+      "id": "scenario-004",
+      "description": "Secrets are denied to everyone including admin",
+      "user": "admin@contoso.com",
+      "action": "read",
+      "resource": "/secrets/api-keys",
+      "expectedDecision": "Deny",
+      "expectedRuleId": "rule-deny-secrets"
+    },
+    {
+      "id": "scenario-005",
+      "description": "Employee attempts to write without permission (default deny)",
+      "user": "bob.jones@contoso.com",
+      "action": "write",
+      "resource": "/reports/q4",
+      "expectedDecision": "Deny",
+      "expectedReason": "No matching rules - default deny"
+    },
+    {
+      "id": "scenario-006",
+      "description": "Employee accesses non-existent resource (default deny)",
+      "user": "bob.jones@contoso.com",
+      "action": "read",
+      "resource": "/private/data",
+      "expectedDecision": "Deny",
+      "expectedReason": "No matching rules - default deny"
+    },
+    {
+      "id": "scenario-007",
+      "description": "Contractor can read public resources",
+      "user": "contractor@external.com",
+      "action": "read",
+      "resource": "/public/documentation",
+      "expectedDecision": "Allow",
+      "expectedRuleId": "rule-public-all-read"
+    },
+    {
+      "id": "scenario-008",
+      "description": "Contractor denied access to internal resources",
+      "user": "contractor@external.com",
+      "action": "read",
+      "resource": "/internal/projects",
+      "expectedDecision": "Deny",
+      "expectedRuleId": "rule-contractor-deny-internal"
+    },
+    {
+      "id": "scenario-009",
+      "description": "Nested secrets path also denied",
+      "user": "admin@contoso.com",
+      "action": "write",
+      "resource": "/secrets/database/credentials",
+      "expectedDecision": "Deny",
+      "expectedRuleId": "rule-deny-secrets"
+    },
+    {
+      "id": "scenario-010",
+      "description": "Finance viewer with claims can read finance reports",
+      "user": "alice.smith@contoso.com",
+      "action": "read",
+      "resource": "/finance/reports/q1",
+      "expectedDecision": "Allow",
+      "expectedRuleId": "rule-finance-claims-read"
+    }
+  ]
+}

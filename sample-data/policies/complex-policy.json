@@ -1,0 +1,131 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "rule-general-reports-allow",
+      "effect": "Allow",
+      "roles": ["employee"],
+      "actions": ["read"],
+      "resources": ["/reports/*"],
+      "priority": 50,
+      "description": "Employees can read general reports"
+    },
+    {
+      "id": "rule-specific-2025-reports-deny",
+      "effect": "Deny",
+      "roles": ["employee"],
+      "actions": ["read"],
+      "resources": ["/reports/2025/*"],
+      "priority": 50,
+      "description": "Deny access to 2025 reports for regular employees (more specific)"
+    },
+    {
+      "id": "rule-q1-reports-allow",
+      "effect": "Allow",
+      "roles": ["employee"],
+      "actions": ["read"],
+      "resources": ["/reports/2025/q1"],
+      "priority": 100,
+      "description": "High priority allow for Q1 reports (priority override)"
+    },
+    {
+      "id": "rule-editor-write-docs",
+      "effect": "Allow",
+      "roles": ["editor"],
+      "actions": ["write", "update"],
+      "resources": ["/docs/*"],
+      "priority": 50,
+      "description": "Editors can write to docs"
+    },
+    {
+      "id": "rule-editor-deny-docs",
+      "effect": "Deny",
+      "roles": ["editor"],
+      "actions": ["write"],
+      "resources": ["/docs/*"],
+      "priority": 50,
+      "description": "Conflicting deny at same priority (deny wins)"
+    },
+    {
+      "id": "rule-recursive-archive-read",
+      "effect": "Allow",
+      "roles": ["archivist"],
+      "actions": ["read"],
+      "resources": ["/archive/**"],
+      "priority": 10,
+      "description": "Archivists can read all nested archive folders"
+    },
+    {
+      "id": "rule-specific-archive-deny",
+      "effect": "Deny",
+      "roles": ["archivist"],
+      "actions": ["read"],
+      "resources": ["/archive/confidential/**"],
+      "priority": 10,
+      "description": "More specific deny within archive (specificity test)"
+    },
+    {
+      "id": "rule-single-char-pattern",
+      "effect": "Allow",
+      "roles": ["viewer"],
+      "actions": ["read"],
+      "resources": ["/data/file?.txt"],
+      "priority": 30,
+      "description": "Single character wildcard test"
+    },
+    {
+      "id": "rule-finance-write",
+      "effect": "Allow",
+      "roles": ["finance-editor"],
+      "actions": ["write"],
+      "resources": ["/finance/*"],
+      "priority": 40,
+      "description": "Finance editors can write to finance folder"
+    },
+    {
+      "id": "rule-finance-readonly-audit",
+      "effect": "Deny",
+      "roles": ["finance-editor"],
+      "actions": ["write", "delete"],
+      "resources": ["/finance/audit/**"],
+      "priority": 80,
+      "description": "Higher priority deny for audit subfolder"
+    },
+    {
+      "id": "rule-public-all-read",
+      "effect": "Allow",
+      "roles": ["*"],
+      "actions": ["read"],
+      "resources": ["/public/**"],
+      "priority": 1,
+      "description": "Everyone can read public resources"
+    },
+    {
+      "id": "rule-manager-approve",
+      "effect": "Allow",
+      "roles": ["manager"],
+      "actions": ["approve", "reject"],
+      "resources": ["/requests/**"],
+      "priority": 60,
+      "description": "Managers can approve/reject requests"
+    },
+    {
+      "id": "rule-overlap-test-allow",
+      "effect": "Allow",
+      "roles": ["tester"],
+      "actions": ["test"],
+      "resources": ["/test/suite/*"],
+      "priority": 25,
+      "description": "Testers can run test suites"
+    },
+    {
+      "id": "rule-overlap-test-deny",
+      "effect": "Deny",
+      "roles": ["tester"],
+      "actions": ["test"],
+      "resources": ["/test/suite/production"],
+      "priority": 25,
+      "description": "Deny production testing (specificity wins at same priority)"
+    }
+  ]
+}

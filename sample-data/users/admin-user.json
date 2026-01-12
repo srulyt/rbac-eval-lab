@@ -1,0 +1,9 @@
+{
+  "userId": "admin@contoso.com",
+  "roles": ["admin"],
+  "claims": {
+    "department": "it",
+    "level": "executive",
+    "clearance": "top-secret"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "userId": "contractor@external.com",
+  "roles": ["contractor"],
+  "claims": {
+    "department": "external",
+    "employment_type": "contractor",
+    "clearance": "public"
+  }
+}

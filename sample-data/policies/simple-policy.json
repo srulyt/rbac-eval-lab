@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "rule-admin-full-access",
+      "effect": "Allow",
+      "roles": ["admin"],
+      "actions": ["*"],
+      "resources": ["/**"],
+      "description": "Administrators have full access to all resources"
+    },
+    {
+      "id": "rule-viewer-read-reports",
+      "effect": "Allow",
+      "roles": ["viewer"],
+      "actions": ["read"],
+      "resources": ["/reports/*", "/dashboards/*"],
+      "description": "Viewers can read reports and dashboards"
+    },
+    {
+      "id": "rule-deny-secrets",
+      "effect": "Deny",
+      "roles": ["*"],
+      "actions": ["*"],
+      "resources": ["/secrets/**"],
+      "priority": 1000,
+      "description": "All access to secrets is denied regardless of role"
+    }
+  ]
+}

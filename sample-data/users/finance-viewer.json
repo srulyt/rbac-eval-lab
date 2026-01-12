@@ -1,0 +1,9 @@
+{
+  "userId": "alice.smith@contoso.com",
+  "roles": ["finance-viewer", "employee"],
+  "claims": {
+    "department": "finance",
+    "level": "senior",
+    "employment_type": "full-time"
+  }
+}

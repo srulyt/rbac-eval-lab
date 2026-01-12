@@ -1,0 +1,124 @@
+{
+  "description": "Advanced precedence test scenarios covering priority, specificity, and deny-wins rules",
+  "scenarios": [
+    {
+      "id": "prec-001",
+      "description": "Specificity: More specific pattern wins at same priority",
+      "user": "bob.jones@contoso.com",
+      "action": "read",
+      "resource": "/reports/2025/summary",
+      "expectedDecision": "Deny",
+      "expectedRuleId": "rule-specific-2025-reports-deny",
+      "precedenceReason": "Specificity: /reports/2025/* is more specific than /reports/*"
+    },
+    {
+      "id": "prec-002",
+      "description": "Priority: Higher priority overrides specificity",
+      "user": "bob.jones@contoso.com",
+      "action": "read",
+      "resource": "/reports/2025/q1",
+      "expectedDecision": "Allow",
+      "expectedRuleId": "rule-q1-reports-allow",
+      "precedenceReason": "Priority 100 > Priority 50, even though patterns conflict"
+    },
+    {
+      "id": "prec-003",
+      "description": "Deny wins: Same priority and specificity, Deny takes precedence",
+      "user": "alice.smith@contoso.com",
+      "action": "write",
+      "resource": "/docs/readme",
+      "expectedDecision": "Deny",
+      "expectedRuleId": "rule-editor-deny-docs",
+      "precedenceReason": "Deny wins over Allow when priority and specificity are equal"
+    },
+    {
+      "id": "prec-004",
+      "description": "Recursive pattern match with **",
+      "user": "alice.smith@contoso.com",
+      "action": "read",
+      "resource": "/archive/2024/q1/reports",
+      "expectedDecision": "Allow",
+      "expectedRuleId": "rule-recursive-archive-read",
+      "precedenceReason": "** matches multiple path segments"
+    },
+    {
+      "id": "prec-005",
+      "description": "More specific ** pattern within broader ** pattern",
+      "user": "alice.smith@contoso.com",
+      "action": "read",
+      "resource": "/archive/confidential/files",
+      "expectedDecision": "Deny",
+      "expectedRuleId": "rule-specific-archive-deny",
+      "precedenceReason": "Specificity: /archive/confidential/** more specific than /archive/**"
+    },
+    {
+      "id": "prec-006",
+      "description": "Single character wildcard ? matches exactly one character",
+      "user": "bob.jones@contoso.com",
+      "action": "read",
+      "resource": "/data/file1.txt",
+      "expectedDecision": "Allow",
+      "expectedRuleId": "rule-single-char-pattern",
+      "precedenceReason": "? matches single character '1'"
+    },
+    {
+      "id": "prec-007",
+      "description": "Single character wildcard does not match multiple characters",
+      "user": "bob.jones@contoso.com",
+      "action": "read",
+      "resource": "/data/file12.txt",
+      "expectedDecision": "Deny",
+      "expectedReason": "Pattern /data/file?.txt does not match /data/file12.txt (? matches only 1 char)"
+    },
+    {
+      "id": "prec-008",
+      "description": "Higher priority deny overrides lower priority allow",
+      "user": "alice.smith@contoso.com",
+      "action": "write",
+      "resource": "/finance/audit/report",
+      "expectedDecision": "Deny",
+      "expectedRuleId": "rule-finance-readonly-audit",
+      "precedenceReason": "Priority 80 > Priority 40"
+    },
+    {
+      "id": "prec-009",
+      "description": "General reports allowed when 2025 not in path",
+      "user": "bob.jones@contoso.com",
+      "action": "read",
+      "resource": "/reports/2024/summary",
+      "expectedDecision": "Allow",
+      "expectedRuleId": "rule-general-reports-allow",
+      "precedenceReason": "Only /reports/* matches, not the more specific /reports/2025/* rule"
+    },
+    {
+      "id": "prec-010",
+      "description": "Production test denied by more specific pattern",
+      "user": "alice.smith@contoso.com",
+      "action": "test",
+      "resource": "/test/suite/production",
+      "expectedDecision": "Deny",
+      "expectedRuleId": "rule-overlap-test-deny",
+      "precedenceReason": "Specificity: exact match /test/suite/production > /test/suite/*"
+    },
+    {
+      "id": "prec-011",
+      "description": "Non-production test allowed",
+      "user": "alice.smith@contoso.com",
+      "action": "test",
+      "resource": "/test/suite/staging",
+      "expectedDecision": "Allow",
+      "expectedRuleId": "rule-overlap-test-allow",
+      "precedenceReason": "Only /test/suite/* matches this resource"
+    },
+    {
+      "id": "prec-012",
+      "description": "Manager can approve nested request paths",
+      "user": "alice.smith@contoso.com",
+      "action": "approve",
+      "resource": "/requests/vacation/2025/march",
+      "expectedDecision": "Allow",
+      "expectedRuleId": "rule-manager-approve",
+      "precedenceReason": "** matches all nested paths under /requests/"
+    }
+  ]
+}

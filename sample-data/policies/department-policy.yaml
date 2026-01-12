@@ -1,0 +1,87 @@
+version: "1.0.0"
+rules:
+  - id: rule-finance-claims-read
+    effect: Allow
+    roles:
+      - finance-viewer
+    actions:
+      - read
+    resources:
+      - /finance/reports/*
+      - /finance/dashboards/*
+    claims:
+      department: finance
+    priority: 50
+    description: Finance viewers in finance department can read finance resources
+
+  - id: rule-senior-finance-write
+    effect: Allow
+    roles:
+      - finance-viewer
+    actions:
+      - write
+      - update
+    resources:
+      - /finance/reports/drafts/*
+    claims:
+      department: finance
+      level: senior
+    priority: 60
+    description: Senior finance staff can write to draft reports
+
+  - id: rule-hr-personal-data
+    effect: Allow
+    roles:
+      - hr-specialist
+    actions:
+      - read
+      - update
+    resources:
+      - /hr/employees/**
+    claims:
+      department: hr
+      clearance: confidential
+    priority: 70
+    description: HR specialists with clearance can access employee data
+
+  - id: rule-engineering-deploy
+    effect: Allow
+    roles:
+      - engineer
+    actions:
+      - deploy
+      - rollback
+    resources:
+      - /services/*/production
+    claims:
+      department: engineering
+      level: senior
+    priority: 80
+    description: Senior engineers can deploy to production
+
+  - id: rule-contractor-limited
+    effect: Allow
+    roles:
+      - contractor
+    actions:
+      - read
+    resources:
+      - /public/**
+      - /docs/external/*
+    claims:
+      employment_type: contractor
+    priority: 20
+    description: Contractors limited to public and external docs
+
+  - id: rule-contractor-deny-internal
+    effect: Deny
+    roles:
+      - contractor
+    actions:
+      - "*"
+    resources:
+      - /internal/**
+    claims:
+      employment_type: contractor
+    priority: 100
+    description: Contractors cannot access internal resources
